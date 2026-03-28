@@ -1,0 +1,38 @@
+{
+  "sample_documents": [
+    {
+      "name": "invoice_sample.png",
+      "description": "Sample invoice with key-value pairs and table",
+      "type": "image"
+    },
+    {
+      "name": "form_sample.png", 
+      "description": "Sample form with labeled fields",
+      "type": "image"
+    }
+  ],
+  "expected_outputs": {
+    "invoice_sample": {
+      "header": {},
+      "fields": {
+        "Invoice Number": "INV-2024-001",
+        "Date": "2024-01-15",
+        "Customer": "Acme Corp"
+      },
+      "tables": [
+        {
+          "rows": [
+            ["Item", "Quantity", "Price"],
+            ["Widget A", "10", "$100"],
+            ["Widget B", "5", "$50"]
+          ]
+        }
+      ]
+    }
+  },
+  "test_commands": {
+    "curl_upload": "curl -X POST -F 'file=@samples/invoice_sample.png' http://localhost:8000/parse-document",
+    "health_check": "curl http://localhost:8000/health",
+    "root": "curl http://localhost:8000/"
+  }
+}
